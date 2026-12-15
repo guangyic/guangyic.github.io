@@ -1,5 +1,16 @@
 # Guang Yi's GitHub Page
 ---
+## <a href="https://guangyic.github.io/projectclaudewig/"> Project Claudewig: Music Generation, Nine Years Later </a>
+The 2026 rebuild of my capstone. Nine years on, I asked the same question with today's tools: can a machine learn to compose like the musical giants of the past, and can it learn how Beethoven's style changed across his early, middle and late sonatas? Claudewig writes the harmony first using music theory measured from real scores, writes the notes over it, has a critic pick the most Beethoven-like draft, and performs it on a sampled grand piano.
+
+* [Read the write-up](https://guangyic.github.io/projectclaudewig/)
+* [Hear a 25-minute sonata in C minor, after the Appassionata](https://guangyic.github.io/projectclaudewig/grand_sonata/)
+* [Try it: pick a period, a movement and a key](https://projectclaudewig.vercel.app)
+
+<i> Topics covered: Transformers, music theory, harmonic planning, expressive performance, sampled audio rendering </i>
+
+---
+
 ## <a href="http://guangyic.github.io/projectludwig/"> General Assembly's Capstone Project </a>
 With my background in neuroscience and classical music, I latched on to the subset of people that are interested in  machine-generated music. The most important questions I wonder about are:
 1. What purpose does music serve humanity, if any? 
