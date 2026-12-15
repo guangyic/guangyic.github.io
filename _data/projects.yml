@@ -1,0 +1,68 @@
+# Projects shown on the home page.
+# "featured" projects get large cards; "earlier" projects sit in the compact grid below.
+
+featured:
+  - title: "Project Claudewig"
+    subtitle: "Music Generation, Nine Years Later"
+    year: 2026
+    url: "https://guangyic.github.io/projectclaudewig/"
+    summary: >-
+      The 2026 rebuild of my capstone. Nine years on, I asked the same question with today's tools:
+      can a machine learn to compose like the musical giants of the past, and can it learn how
+      Beethoven's style changed across his early, middle and late sonatas?
+    details: >-
+      Claudewig writes the harmony first using music theory measured from real scores, writes the
+      notes over it, has a critic pick the most Beethoven-like draft, and performs it on a sampled
+      grand piano.
+    links:
+      - label: "Read the write-up"
+        url: "https://guangyic.github.io/projectclaudewig/"
+        primary: true
+      - label: "Hear the 25-minute sonata"
+        url: "https://guangyic.github.io/projectclaudewig/grand_sonata/"
+      - label: "Try it live"
+        url: "https://projectclaudewig.vercel.app"
+    topics: ["Transformers", "Music theory", "Harmonic planning", "Expressive performance", "Sampled audio rendering"]
+
+  - title: "Project Ludwig"
+    subtitle: "General Assembly Capstone"
+    year: 2017
+    url: "http://guangyic.github.io/projectludwig/"
+    summary: >-
+      With my background in neuroscience and classical music, I latched on to machine-generated
+      music. The questions that drove it:
+    questions:
+      - "What purpose does music serve humanity, if any?"
+      - "Is music inherently human? Can a machine learn to create it?"
+      - "Can machine-composed music evoke the same emotion as human music?"
+      - "Can a machine learn to compose like Bach, Beethoven, Chopin, Gershwin, Adele or Taylor Swift?"
+    links:
+      - label: "View the project"
+        url: "http://guangyic.github.io/projectludwig/"
+        primary: true
+    topics: ["Machine learning", "Deep learning", "Neural networks", "Sequence-based predictions"]
+
+earlier:
+  - title: "House Prices & Renovations"
+    subtitle: "GA Project 3"
+    url: "http://guangyic.github.io/project3/"
+    summary: >-
+      For a real-estate company: identify the characteristics of residential houses that drive sale
+      price, and whether renovations are cost-effective.
+    topics: ["Linear regression", "Logistic regression", "Ridge / Lasso"]
+
+  - title: "SAT Scores & Drug Use"
+    subtitle: "GA Project 2"
+    url: "http://guangyic.github.io/project2/"
+    summary: >-
+      A one-person policy team for the mayor: explore national SAT-by-state and drug-use-by-age
+      data to choose between education outcomes and drug abuse as the next initiative.
+    topics: ["Exploratory analysis", "Data cleaning", "Plotting"]
+
+  - title: "Pokemon Stay"
+    subtitle: "GA Project 1"
+    url: "http://guangyic.github.io/project1/"
+    summary: >-
+      Prototype a browser-based "Pokemon Stay" for a scrappy gaming company, then analyse the
+      planned content to help calibrate the game design.
+    topics: ["Statistics", "Python"]

@@ -1,0 +1,214 @@
+/* ---------- Tokens ---------- */
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --text: #1c1917;
+  --muted: #57534e;
+  --border: #e7e5e4;
+  --accent: #4338ca;
+  --accent-soft: #eef2ff;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(28, 25, 23, .04), 0 4px 16px rgba(28, 25, 23, .06);
+  --shadow-hover: 0 2px 4px rgba(28, 25, 23, .06), 0 12px 28px rgba(28, 25, 23, .10);
+  --max: 1080px;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+h1, h2, h3 { line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0 0 .8em; }
+
+.container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Hero ---------- */
+.hero {
+  background:
+    radial-gradient(1200px 400px at 85% -10%, var(--accent-soft), transparent 70%),
+    var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 72px 0 64px;
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.avatar {
+  flex: none;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--border), var(--shadow);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hero h1 { font-size: clamp(34px, 5vw, 48px); font-weight: 800; margin-bottom: 16px; }
+
+.lead { font-size: 18px; color: var(--muted); max-width: 68ch; margin-bottom: 24px; }
+
+.social { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: border-color .15s, background .15s, color .15s;
+}
+.btn:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
+.btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+.btn-solid { background: var(--text); border-color: var(--text); color: #fff; }
+.btn-solid:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ---------- Sections ---------- */
+main.container { padding-top: 56px; padding-bottom: 24px; }
+section + section { margin-top: 64px; }
+
+.section-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.section-note { font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 14px; color: #a8a29e; }
+
+/* ---------- Cards ---------- */
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: box-shadow .2s, transform .2s;
+}
+.card:hover { box-shadow: var(--shadow-hover); }
+
+.card h3 a { color: var(--text); }
+.card h3 a:hover { color: var(--accent); text-decoration: none; }
+
+.card-meta {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+/* Featured */
+.card-featured { padding: 36px 40px; }
+.card-featured + .card-featured { margin-top: 24px; }
+.card-featured h3 { font-size: 28px; margin-bottom: 14px; }
+.card-featured p { max-width: 75ch; }
+
+.card-hero {
+  border-color: #c7d2fe;
+  background: linear-gradient(135deg, #ffffff 55%, var(--accent-soft));
+}
+.card-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: linear-gradient(90deg, var(--accent), #0ea5e9);
+}
+.card-hero h3 { font-size: 34px; }
+
+.card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+.questions { margin: 0 0 1em; padding-left: 1.2em; color: var(--muted); }
+.questions li { margin-bottom: 4px; }
+.questions li::marker { color: var(--accent); }
+
+/* Tags */
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 16px 0 0; }
+.tags li {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Compact grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+.card-compact { padding: 24px; display: flex; flex-direction: column; }
+.card-compact:hover { transform: translateY(-2px); }
+.card-compact h3 { font-size: 20px; margin-bottom: 10px; }
+.card-compact p { font-size: 15px; color: var(--muted); }
+.card-compact .tags { margin-top: auto; padding-top: 8px; }
+.card-compact .tags li { background: #f5f5f4; color: var(--muted); }
+
+/* Whole compact card is clickable */
+.stretched::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+
+/* ---------- Footer ---------- */
+.site-footer { padding: 48px 0 40px; color: #a8a29e; font-size: 14px; text-align: center; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .hero { padding: 48px 0 40px; }
+  .hero-inner { flex-direction: column; text-align: center; gap: 24px; }
+  .avatar { width: 128px; height: 128px; }
+  .lead { margin-left: auto; margin-right: auto; }
+  .social { justify-content: center; }
+  main.container { padding-top: 40px; }
+  .card-featured { padding: 28px 22px; }
+  .card-hero h3, .card-featured h3 { font-size: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .btn { transition: none; }
+  .card-compact:hover { transform: none; }
+}

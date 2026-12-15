@@ -1,0 +1,74 @@
+---
+layout: default
+---
+<header class="hero">
+  <div class="container hero-inner">
+    <img class="avatar" src="https://avatars.githubusercontent.com/u/31306140?s=320&v=4" alt="Guang Yi Chua" width="160" height="160">
+    <div class="hero-text">
+      <p class="eyebrow">Data science · Neuroscience · Music</p>
+      <h1>Guang Yi Chua</h1>
+      <p class="lead">
+        Guang Yi has the ability to identify any musical note without a reference tone, also known
+        as perfect pitch. Discovering that not everyone perceives the world the same way sparked an
+        interest in finding out why, which led him to neuroscience research, and eventually to data science.
+      </p>
+      <nav class="social" aria-label="Profiles">
+        <a class="btn btn-solid" href="https://github.com/guangyic" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.87c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/guangyic/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 0H2.4A2.4 2.4 0 0 0 0 2.4v11.2A2.4 2.4 0 0 0 2.4 16h11.2a2.4 2.4 0 0 0 2.4-2.4V2.4A2.4 2.4 0 0 0 13.6 0zM4.9 13.4H2.6V6h2.3v7.4zM3.7 5a1.3 1.3 0 1 1 0-2.7 1.3 1.3 0 0 1 0 2.7zm9.7 8.4h-2.3V9.8c0-.9 0-2-1.2-2s-1.4.9-1.4 1.9v3.7H6.2V6h2.2v1h.1c.3-.6 1.1-1.2 2.2-1.2 2.4 0 2.8 1.6 2.8 3.6v4z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn" href="http://alumni.generalassemb.ly/guangyic" target="_blank" rel="noopener">GA Alumni</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section aria-labelledby="featured-heading">
+    <h2 id="featured-heading" class="section-title">Featured projects</h2>
+
+    {% for p in site.data.projects.featured %}
+    <article class="card card-featured{% if forloop.first %} card-hero{% endif %}">
+      <div class="card-main">
+        <p class="card-meta">{{ p.subtitle }} <span aria-hidden="true">·</span> {{ p.year }}</p>
+        <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+        <p>{{ p.summary }}</p>
+        {% if p.details %}<p>{{ p.details }}</p>{% endif %}
+        {% if p.questions %}
+        <ul class="questions">
+          {% for q in p.questions %}<li>{{ q }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+        <ul class="tags" aria-label="Topics">
+          {% for t in p.topics %}<li>{{ t }}</li>{% endfor %}
+        </ul>
+      </div>
+      <div class="card-actions">
+        {% for l in p.links %}
+        <a class="btn{% if l.primary %} btn-solid{% endif %}" href="{{ l.url }}">{{ l.label }} <span aria-hidden="true">→</span></a>
+        {% endfor %}
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+
+  <section aria-labelledby="earlier-heading">
+    <h2 id="earlier-heading" class="section-title">Earlier work <span class="section-note">General Assembly Data Science Immersive</span></h2>
+    <div class="grid">
+      {% for p in site.data.projects.earlier %}
+      <article class="card card-compact">
+        <p class="card-meta">{{ p.subtitle }}</p>
+        <h3><a href="{{ p.url }}" class="stretched">{{ p.title }}</a></h3>
+        <p>{{ p.summary }}</p>
+        <ul class="tags" aria-label="Topics">
+          {% for t in p.topics %}<li>{{ t }}</li>{% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+</main>

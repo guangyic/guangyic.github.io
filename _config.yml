@@ -1,3 +1,9 @@
-theme: jekyll-theme-minimal
-name: Guang Yi's GitHub
+title: Guang Yi Chua
+description: Data science, neuroscience and music. Projects by Guang Yi Chua.
 author: Guang Yi Chua
+lang: en-GB
+plugins:
+  - jekyll-seo-tag
+exclude:
+  - README.md
+  - .Rhistory
