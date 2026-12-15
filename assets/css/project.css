@@ -1,0 +1,188 @@
+/* Shared style for project pages (projectclaudewig, projectludwig, project1-3).
+   Each project repo's _layouts/default.html links this file from guangyic.github.io,
+   so editing it here restyles every project page at once. */
+
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --text: #1c1917;
+  --muted: #57534e;
+  --border: #e7e5e4;
+  --accent: #4338ca;
+  --accent-soft: #eef2ff;
+  --code-bg: #f5f5f4;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(28, 25, 23, .04), 0 4px 16px rgba(28, 25, 23, .06);
+  --max: 1080px;
+  --article: 920px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, .88);
+  backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--text);
+}
+.home-link:hover { text-decoration: none; color: var(--accent); }
+.home-link img { width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 0 0 1px var(--border); }
+.home-link .back { color: var(--muted); font-weight: 500; }
+
+.repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  white-space: nowrap;
+}
+.repo-link:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
+.repo-link svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* ---------- Article ---------- */
+.page {
+  max-width: var(--article);
+  margin: 40px auto 0;
+  padding: 48px 56px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.page > :first-child { margin-top: 0; }
+
+.page h1, .page h2, .page h3, .page h4 { line-height: 1.25; letter-spacing: -0.01em; }
+.page h1 { font-size: clamp(30px, 4.5vw, 40px); font-weight: 800; margin: 0 0 24px; }
+.page h1 img { height: 1em; width: auto; vertical-align: -0.1em; margin-right: 6px; }
+.page h2 {
+  font-size: 26px;
+  margin: 48px 0 16px;
+  padding-top: 8px;
+}
+.page h3 { font-size: 20px; margin: 32px 0 12px; }
+.page h4 { font-size: 17px; margin: 24px 0 8px; }
+
+.page p, .page ul, .page ol, .page table, .page pre, .page blockquote, .page details { margin: 0 0 18px; }
+.page li { margin-bottom: 4px; }
+.page li > ul, .page li > ol { margin: 4px 0 0; }
+
+.page hr { border: 0; height: 1px; background: var(--border); margin: 40px 0; }
+.page hr + h2 { margin-top: 0; }
+
+.page img { max-width: 100%; height: auto; border-radius: 8px; }
+
+.page blockquote {
+  margin-left: 0;
+  padding: 12px 20px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+}
+.page blockquote > :last-child { margin-bottom: 0; }
+
+/* Code */
+.page code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .88em;
+  background: var(--code-bg);
+  padding: .15em .4em;
+  border-radius: 5px;
+}
+.page pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+.page pre code { background: none; padding: 0; font-size: 14px; }
+.page .highlight { background: none; }
+
+/* Tables */
+.page table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+  max-width: 100%;
+}
+.page th, .page td { padding: 10px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.page th { font-weight: 700; background: #f5f5f4; border-bottom-width: 2px; }
+.page tbody tr:hover { background: #fafaf9; }
+
+/* Details / audio */
+.page details {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 18px;
+}
+.page details[open] { padding-bottom: 8px; }
+.page summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
+.page summary:hover { color: var(--accent); }
+.page audio { width: 100%; margin: 4px 0 18px; }
+
+/* Rouge syntax highlighting (light) */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs { color: #78716c; font-style: italic; }
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .ow { color: #4338ca; font-weight: 600; }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sd { color: #047857; }
+.highlight .m, .highlight .mi, .highlight .mf { color: #b45309; }
+.highlight .nf, .highlight .nc { color: #0369a1; }
+.highlight .nb, .highlight .bp { color: #7c3aed; }
+
+/* ---------- Footer ---------- */
+.site-footer { padding: 40px 24px; color: #a8a29e; font-size: 14px; text-align: center; }
+.site-footer a { color: var(--muted); }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .topbar-inner { padding: 10px 16px; }
+  .home-link .back { display: none; }
+  .page { margin: 0; padding: 28px 20px; border: 0; border-radius: 0; box-shadow: none; }
+  .page h2 { font-size: 22px; }
+}
